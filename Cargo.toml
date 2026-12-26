@@ -1,0 +1,26 @@
+[package]
+name = "rusty_ternary"
+version = "0.1.0"
+description = "Ternary (BitNet b1.58) model weights: absmean quantisation, I2_S packing, the GGUF tensor types, and the scalar integer kernels every faster kernel is checked against."
+edition = "2024"
+rust-version = "1.95"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/Remade-With-Rust/rusty_ternary"
+homepage = "https://www.mata.network/"
+authors = ["Remade With Rust"]
+readme = "README.md"
+keywords = ["bitnet", "ternary", "gguf", "quantization", "llm"]
+categories = ["science", "encoding"]
+
+# No dependencies: this crate is the format, shared by trainers, exporters and inference engines.
+[dependencies]
+
+[lints.rust]
+unsafe_code = "deny"
+missing_docs = "warn"
+unused_must_use = "deny"
+
+[lints.clippy]
+all      = { level = "deny",  priority = -1 }
+pedantic = { level = "warn",  priority = -1 }
+undocumented_unsafe_blocks = "deny"
