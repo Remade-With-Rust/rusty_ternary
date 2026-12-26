@@ -1,6 +1,6 @@
 [package]
 name = "rusty_ternary"
-version = "0.1.0"
+version = "0.1.1"
 description = "Ternary (BitNet b1.58) model weights: absmean quantisation, I2_S packing, the GGUF tensor types, and the scalar integer kernels every faster kernel is checked against."
 edition = "2024"
 rust-version = "1.95"

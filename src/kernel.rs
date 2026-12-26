@@ -94,6 +94,10 @@ pub fn gemm_codes(codes: &[u8], rows: usize, cols: usize, m: usize, a: &[i8], y:
     if m.checked_mul(cols) != Some(a.len()) || m.checked_mul(rows) != Some(y.len()) {
         return Err(Error::Shape);
     }
+    if rows == 0 {
+        // Nothing to write, and `chunks_exact_mut(0)` would panic.
+        return Ok(());
+    }
     for (token, out) in a.chunks_exact(cols).zip(y.chunks_exact_mut(rows)) {
         for (o, row) in out.iter_mut().zip(codes.chunks_exact(cols / 4)) {
             *o = dot_row(row, token);
@@ -234,5 +238,12 @@ mod tests {
         assert_eq!(gemv(&p, 2, 128, &[0; 128], &mut y[..1]), Err(Error::Shape));
         assert_eq!(gemm(&p, 2, 128, 2, &[0; 128], &mut [0; 4]), Err(Error::Shape));
         assert!((finish(254, 127.0, 0.5) - 1.0).abs() < 1e-7);
+    }
+
+    #[test]
+    fn no_rows_is_no_work_not_a_panic() {
+        let mut y: [i32; 0] = [];
+        assert_eq!(gemm_codes(&[], 0, 128, 1, &[0; 128], &mut y), Ok(()));
+        assert_eq!(gemm(&crate::i2s::pack(&[], 0, 128, 1.0).unwrap(), 0, 128, 2, &[0; 256], &mut y), Ok(()));
     }
 }
