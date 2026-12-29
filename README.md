@@ -1,3 +1,9 @@
+### In The Wild with 28 Active Installs
+> [FFAI](https://github.com/Remade-With-Rust/FFAI) runs ternary language models on `rusty_ternary`: its
+> Minerva engine (`ffai-minerva`) reads BitNet b1.58 GGUF files through this crate's reader and packing, and
+> checks its SIMD kernels against this crate's integer kernels. That is how it runs on x86, ARM and in the
+> browser with no GPU, no Python and no C.
+
 # rusty_ternary
 
 The format of ternary ([BitNet b1.58](https://arxiv.org/abs/2402.17764)) model weights, in Rust
